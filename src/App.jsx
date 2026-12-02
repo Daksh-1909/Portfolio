@@ -8,9 +8,11 @@ import { Certifications } from './components/Certifications';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { ToastContainer } from './components/Toast';
+import { SplashScreen } from './components/SplashScreen';
 
 function App() {
   const [toasts, setToasts] = useState([]);
+  const [showSplash, setShowSplash] = useState(true);
   const [darkMode, setDarkMode] = useState(() => {
     const savedTheme = localStorage.getItem('theme');
     return savedTheme === 'dark';
@@ -41,6 +43,8 @@ function App() {
 
   return (
     <>
+      {showSplash && <SplashScreen onComplete={() => setShowSplash(false)} />}
+
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>

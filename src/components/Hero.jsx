@@ -1,8 +1,4 @@
-import { useScrollReveal } from '../hooks/useScrollReveal';
-
 export const Hero = () => {
-  const revealRef = useScrollReveal();
-
   const handleScrollTo = (e, id) => {
     e.preventDefault();
     const target = document.getElementById(id);
@@ -17,28 +13,28 @@ export const Hero = () => {
   };
 
   return (
-    <section id="home" className="hero-section" ref={revealRef}>
+    <section id="home" className="hero-section">
       <div className="container hero-grid">
         <div className="hero-content">
-          <div className="hero-badge">Final-Year B.Tech CSE &bull; MERN Stack</div>
+          <div className="hero-badge hero-anim d1">Final-Year B.Tech CSE &bull; MERN Stack</div>
 
-          <h1 className="hero-title">
-            <span className="hero-greeting">Hello, I&apos;m</span>
+          <p className="hero-greeting hero-anim d2">Hello, I&apos;m</p>
+          <h1 className="hero-title hero-anim d3">
             <span className="accent-text">Daksh Patel</span>
           </h1>
 
-          <p className="hero-subtitle">
+          <p className="hero-subtitle hero-anim d4">
             MERN Stack Developer | Full-Stack Web Developer | Cloud Technology Enthusiast
           </p>
 
-          <p className="hero-description">
+          <p className="hero-description hero-anim d5">
             I build modern, responsive, and scalable web applications using the MERN stack. I am
             passionate about backend engineering, database design, clean UI/UX, and cloud
             technologies. I enjoy creating practical solutions through clean code, thoughtful
             architecture, and continuous learning.
           </p>
 
-          <div className="hero-actions">
+          <div className="hero-actions hero-anim d6">
             <a
               href="#projects"
               onClick={(e) => handleScrollTo(e, 'projects')}
@@ -55,7 +51,7 @@ export const Hero = () => {
             </a>
           </div>
 
-          <div className="hero-socials" aria-label="Social profiles">
+          <div className="hero-socials hero-anim d6" aria-label="Social profiles">
             <a
               href="https://github.com/Daksh-1909"
               target="_blank"
@@ -88,7 +84,7 @@ export const Hero = () => {
         </div>
 
         <div className="hero-image-showcase">
-          <div className="profile-img-container">
+          <div className="profile-img-container hero-photo-anim">
             <img
               src="/assets/profile.jpg"
               alt="Daksh Patel — MERN Stack Developer"

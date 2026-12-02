@@ -2,7 +2,8 @@
   position: fixed;
   inset: 0;
   z-index: 9999;
-  overscroll-behavior: contain;
+  overscroll-behavior: none;
+  touch-action: none;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -10,9 +11,9 @@
 .cv-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(16, 18, 20, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(14, 16, 18, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   opacity: 0;
   transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -54,7 +55,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 5rem 4.5rem 5.5rem;
+  padding: 4.25rem 4rem 4.75rem;
   opacity: 0;
   transition: opacity 0.25s ease;
   will-change: transform, opacity;
@@ -80,17 +81,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
+  border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .cv-img {
   display: block;
-  max-width: min(1100px, calc(100vw - 9rem));
-  max-height: calc(100vh - 10.5rem);
+  max-width: calc(100vw - 8rem);
+  max-height: calc(100vh - 9rem);
   width: auto;
   height: auto;
   object-fit: contain;
@@ -313,12 +314,12 @@
 
 @media (max-width: 768px) {
   .cv-pane {
-    padding: 4.5rem 1rem 5.25rem;
+    padding: 4rem 0.65rem 4.75rem;
   }
 
   .cv-img {
-    max-width: calc(100vw - 2rem);
-    max-height: calc(100vh - 10rem);
+    max-width: calc(100vw - 1.3rem);
+    max-height: calc(100vh - 8.75rem);
   }
 
   .cv-side {

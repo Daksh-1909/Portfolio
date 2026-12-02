@@ -1,38 +1,134 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+
+const FIRST_NAME = 'Daksh';
+const LAST_NAME = 'Patel';
+
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' &&
+  Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 export const SplashScreen = ({ onComplete }) => {
-  const [isFading, setIsFading] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isExiting, setIsExiting] = useState(false);
+  const exitingRef = useRef(false);
+  const timersRef = useRef([]);
+
+  const clearAllTimers = () => {
+    timersRef.current.forEach((id) => clearTimeout(id));
+    timersRef.current = [];
+  };
+
+  const enterSite = () => {
+    if (exitingRef.current) return;
+    exitingRef.current = true;
+    clearAllTimers();
+    setIsExiting(true);
+
+    const readyTimer = setTimeout(() => {
+      document.body.classList.add('site-ready');
+    }, 250);
+
+    const doneTimer = setTimeout(() => {
+      document.body.style.overflow = '';
+      onComplete?.();
+    }, 980);
+
+    timersRef.current.push(readyTimer, doneTimer);
+  };
 
   useEffect(() => {
-    // Disable body scroll when splash screen is active
+    if (prefersReducedMotion()) {
+      document.body.classList.add('site-ready');
+      onComplete?.();
+      return undefined;
+    }
+
+    document.body.classList.remove('site-ready');
     document.body.style.overflow = 'hidden';
 
-    // Start fade-out animation after 2.0 seconds
-    const fadeTimer = setTimeout(() => {
-      setIsFading(true);
-    }, 2000);
+    const raf = requestAnimationFrame(() => {
+      setIsPlaying(true);
+    });
 
-    // Call onComplete when the screen is fully faded out (at 2.6 seconds)
-    const completeTimer = setTimeout(() => {
-      document.body.style.overflow = '';
-      onComplete();
-    }, 2600);
+    const autoEnterTimer = setTimeout(() => {
+      enterSite();
+    }, 2300);
+
+    timersRef.current.push(autoEnterTimer);
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') {
+        e.preventDefault();
+        enterSite();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
 
     return () => {
-      clearTimeout(fadeTimer);
-      clearTimeout(completeTimer);
+      cancelAnimationFrame(raf);
+      clearAllTimers();
+      window.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = '';
     };
-  }, [onComplete]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const renderWord = (text, startIndex, withDot = false) => (
+    <span className="intro-word">
+      {[...text].map((ch, idx) => (
+        <span
+          key={`${text}-${idx}`}
+          className="intro-char"
+          style={{ '--i': startIndex + idx }}
+        >
+          {ch}
+        </span>
+      ))}
+      {withDot && (
+        <span
+          className="intro-char intro-dot"
+          style={{ '--i': startIndex + text.length + 1 }}
+        >
+          .
+        </span>
+      )}
+    </span>
+  );
 
   return (
-    <div className={`splash-screen ${isFading ? 'fade-out' : ''}`}>
-      <div className="splash-content">
-        <h1 className="splash-text">
-          <span className="splash-word splash-daksh">Daksh</span>
-          <span className="splash-word splash-patel">Patel</span>
-        </h1>
-        <div className="splash-glow-bar"></div>
+    <div
+      className={`intro-wrapper ${isPlaying ? 'is-playing' : ''} ${isExiting ? 'is-exiting' : ''}`}
+      onClick={enterSite}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Portfolio intro animation. Click or press Enter to continue."
+    >
+      <div className="intro-trail" aria-hidden="true" />
+      <div className="intro-curtain">
+        <div className="intro-top">
+          <span>DAKSH.</span>
+          <span>PORTFOLIO</span>
+        </div>
+
+        <div className="intro-center">
+          <p className="intro-hello">Hello, I&apos;m</p>
+          <div className="intro-name" aria-label="Daksh Patel.">
+            {renderWord(FIRST_NAME, 0)}
+            <span className="intro-space" aria-hidden="true" />
+            {renderWord(LAST_NAME, 6, true)}
+          </div>
+          <div className="intro-signature-line" aria-hidden="true" />
+          <p className="intro-roles">
+            MERN Stack &nbsp;&bull;&nbsp; Full-Stack Web &nbsp;&bull;&nbsp; Cloud Enthusiast
+          </p>
+        </div>
+
+        <div className="intro-bottom">
+          <div className="intro-progress-track" aria-hidden="true">
+            <div className="intro-progress-fill" />
+          </div>
+          <span className="intro-skip-hint">Click anywhere to enter &rarr;</span>
+        </div>
       </div>
     </div>
   );

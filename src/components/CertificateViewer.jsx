@@ -548,11 +548,28 @@ export default function CertificateViewer({ items = [], openId = null, onClose }
   useEffect(() => {
     if (!mounted) return;
     const html = document.documentElement;
-    const prevOverflow = html.style.overflow;
+    const body = document.body;
+    const scrollY = window.scrollY;
+    const prevHtmlOverflow = html.style.overflow;
+    const prevBodyOverflow = body.style.overflow;
+    const prevBodyPosition = body.style.position;
+    const prevBodyTop = body.style.top;
+    const prevBodyWidth = body.style.width;
     const prevPad = html.style.paddingRight;
     const sbw = window.innerWidth - html.clientWidth;
+
     html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.width = "100%";
     if (sbw > 0) html.style.paddingRight = `${sbw}px`;
+
+    const blockScroll = (e) => {
+      e.preventDefault();
+    };
+    window.addEventListener("wheel", blockScroll, { passive: false });
+    window.addEventListener("touchmove", blockScroll, { passive: false });
 
     const inerted = [];
     Array.from(document.body.children).forEach((el) => {
@@ -564,8 +581,15 @@ export default function CertificateViewer({ items = [], openId = null, onClose }
 
     return () => {
       cancelAnimationFrame(raf);
-      html.style.overflow = prevOverflow;
+      window.removeEventListener("wheel", blockScroll);
+      window.removeEventListener("touchmove", blockScroll);
+      html.style.overflow = prevHtmlOverflow;
+      body.style.overflow = prevBodyOverflow;
+      body.style.position = prevBodyPosition;
+      body.style.top = prevBodyTop;
+      body.style.width = prevBodyWidth;
       html.style.paddingRight = prevPad;
+      window.scrollTo({ top: scrollY, behavior: "auto" });
       inerted.forEach((el) => { el.inert = false; });
       prevFocus.current?.focus?.({ preventScroll: true });
     };
@@ -593,6 +617,15 @@ export default function CertificateViewer({ items = [], openId = null, onClose }
         case "Escape": e.preventDefault(); requestClose(); break;
         case "ArrowRight": e.preventDefault(); go(1); break;
         case "ArrowLeft": e.preventDefault(); go(-1); break;
+        case "ArrowUp":
+        case "ArrowDown":
+        case "PageUp":
+        case "PageDown":
+        case "Home":
+        case "End":
+        case " ":
+          e.preventDefault();
+          break;
         case "+": case "=": e.preventDefault(); zoomBy(1.5); break;
         case "-": case "_": e.preventDefault(); zoomBy(1 / 1.5); break;
         case "0": e.preventDefault(); zoomBy(0.0001); break;
