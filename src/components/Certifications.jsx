@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import CertificateViewer from './CertificateViewer';
 
 const CREDENTIALS = [
   {
@@ -90,26 +91,25 @@ const CREDENTIALS = [
 ];
 
 const NPTEL_CERT = {
+  id: 'nptel',
   title: 'Computer Networks and Internet Protocol',
   issuer: 'NPTEL — IIT Kharagpur',
   date: 'Jan–Apr 2025',
   image: '/assets/certificates/NPTEL CN certificate conv 1.png',
 };
 
+const VIEWER_ITEMS = [NPTEL_CERT, ...CREDENTIALS.filter((cert) => cert.image)].map((cert) => ({
+  id: cert.id,
+  src: cert.image,
+  title: cert.title,
+  issuer: cert.issuer,
+  date: cert.date,
+  alt: `${cert.title} — ${cert.issuer}`,
+}));
+
 export const Certifications = () => {
   const revealRef = useScrollReveal();
-  const [selectedCert, setSelectedCert] = useState(null);
-
-  useEffect(() => {
-    if (!selectedCert) return;
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setSelectedCert(null);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedCert]);
+  const [openCertId, setOpenCertId] = useState(null);
 
   return (
     <section id="education" className="section" ref={revealRef}>
@@ -160,7 +160,7 @@ export const Certifications = () => {
         </div>
 
         {/* Featured Achievement: NPTEL Top 2% */}
-        <div className="surface-card achievement-banner">
+        <div className="surface-card achievement-banner" data-cert-id={NPTEL_CERT.id}>
           <div className="achievement-content">
             <div className="achievement-badge-row">
               <span className="achievement-pill">
@@ -178,7 +178,7 @@ export const Certifications = () => {
             <button
               type="button"
               className="btn btn-outline"
-              onClick={() => setSelectedCert(NPTEL_CERT)}
+              onClick={() => setOpenCertId(NPTEL_CERT.id)}
             >
               <i className="fas fa-eye" aria-hidden="true"></i> View Certificate
             </button>
@@ -192,8 +192,8 @@ export const Certifications = () => {
 
         <div className="certs-grid">
           {CREDENTIALS.map((cert) => (
-            <article key={cert.id} className="cert-card surface-card">
-              <div className="cert-image-wrapper">
+            <article key={cert.id} className="cert-card surface-card" data-cert-id={cert.id}>
+              <div className="cert-image-wrapper" data-cert-thumb="">
                 {cert.badge ? (
                   <img
                     src={cert.badge}
@@ -222,7 +222,7 @@ export const Certifications = () => {
                     <button
                       type="button"
                       className="cert-view-btn"
-                      onClick={() => setSelectedCert(cert)}
+                      onClick={() => setOpenCertId(cert.id)}
                       aria-label={`View certificate for ${cert.title}`}
                     >
                       <i className="fas fa-eye" aria-hidden="true"></i> View
@@ -235,35 +235,11 @@ export const Certifications = () => {
         </div>
       </div>
 
-      {/* Accessible Certificate Lightbox */}
-      {selectedCert && (
-        <div
-          className="modal-overlay"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="cert-modal-title"
-          onClick={() => setSelectedCert(null)}
-        >
-          <div className="modal-container" onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              className="modal-close-btn"
-              onClick={() => setSelectedCert(null)}
-              aria-label="Close certificate preview"
-            >
-              &times;
-            </button>
-            <img
-              src={selectedCert.image}
-              alt={`${selectedCert.title} — ${selectedCert.issuer}`}
-              className="modal-image"
-            />
-            <div id="cert-modal-title" className="modal-caption">
-              {selectedCert.title} &mdash; {selectedCert.issuer}
-            </div>
-          </div>
-        </div>
-      )}
+      <CertificateViewer
+        items={VIEWER_ITEMS}
+        openId={openCertId}
+        onClose={() => setOpenCertId(null)}
+      />
     </section>
   );
 };
