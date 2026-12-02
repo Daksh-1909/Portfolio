@@ -1,68 +1,126 @@
-import React, { useState } from 'react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+
+const MERN_CORE = [
+  { name: 'MongoDB', role: 'NoSQL Database', icon: 'fas fa-database' },
+  { name: 'Express.js', role: 'Backend Framework', icon: 'fas fa-server' },
+  { name: 'React.js', role: 'Frontend UI Library', icon: 'fab fa-react' },
+  { name: 'Node.js', role: 'JavaScript Runtime', icon: 'fab fa-node-js' },
+];
+
+const SKILL_GROUPS = [
+  {
+    id: 'frontend',
+    title: 'Frontend Development',
+    icon: 'fas fa-code',
+    skills: [
+      { name: 'HTML5', icon: 'fab fa-html5' },
+      { name: 'CSS3', icon: 'fab fa-css3-alt' },
+      { name: 'JavaScript', icon: 'fab fa-js' },
+      { name: 'React.js', icon: 'fab fa-react', isMern: true },
+      { name: 'Responsive web design', icon: 'fas fa-mobile-screen' },
+    ],
+  },
+  {
+    id: 'backend',
+    title: 'Backend Development',
+    icon: 'fas fa-server',
+    skills: [
+      { name: 'Node.js', icon: 'fab fa-node-js', isMern: true },
+      { name: 'Express.js', icon: 'fas fa-route', isMern: true },
+      { name: 'REST APIs', icon: 'fas fa-exchange-alt' },
+    ],
+  },
+  {
+    id: 'databases',
+    title: 'Databases',
+    icon: 'fas fa-database',
+    skills: [
+      { name: 'MongoDB', icon: 'fas fa-leaf', isMern: true },
+      { name: 'SQL', icon: 'fas fa-table' },
+    ],
+  },
+  {
+    id: 'cloud',
+    title: 'Cloud & Platforms',
+    icon: 'fas fa-cloud',
+    skills: [
+      { name: 'AWS fundamentals', note: 'Currently learning', icon: 'fab fa-aws' },
+      { name: 'Google Cloud Platform', icon: 'fab fa-google' },
+      { name: 'Cloud deployment concepts', icon: 'fas fa-cloud-upload-alt' },
+    ],
+  },
+  {
+    id: 'tools',
+    title: 'Tools & DevOps',
+    icon: 'fas fa-terminal',
+    skills: [
+      { name: 'Git', icon: 'fab fa-git-alt' },
+      { name: 'GitHub', icon: 'fab fa-github' },
+      { name: 'Linux', icon: 'fab fa-linux' },
+      { name: 'Jenkins', icon: 'fab fa-jenkins' },
+      { name: 'Docker', icon: 'fab fa-docker' },
+      { name: 'Visual Studio Code', icon: 'fas fa-laptop-code' },
+    ],
+  },
+];
 
 export const Skills = () => {
   const revealRef = useScrollReveal();
-  const [activeTab, setActiveTab] = useState('all');
-
-  const categories = [
-    { id: 'all', label: 'All Tech' },
-    { id: 'frontend', label: 'Frontend' },
-    { id: 'backend', label: 'Backend & Mobile' },
-    { id: 'cloud', label: 'Cloud & Fundamentals' }
-  ];
-
-  const skillsData = [
-    { name: 'HTML5', category: 'frontend', icon: 'fab fa-html5', color: '#e34f26' },
-    { name: 'CSS3', category: 'frontend', icon: 'fab fa-css3-alt', color: '#1572b6' },
-    { name: 'JavaScript', category: 'frontend', icon: 'fab fa-js', color: '#f7df1e' },
-    { name: 'React (Learning)', category: 'frontend', icon: 'fab fa-react', color: '#61dafb' },
-    { name: 'PHP', category: 'backend', icon: 'fab fa-php', color: '#777bb4' },
-    { name: 'App Dev', category: 'backend', icon: 'fas fa-mobile-alt', color: '#a855f7' },
-    { name: 'AWS Cloud', category: 'cloud', icon: 'fab fa-aws', color: '#ff9900' },
-    { name: 'Computer Networks', category: 'cloud', icon: 'fas fa-network-wired', color: '#3b82f6' }
-  ];
-
-  const filteredSkills = activeTab === 'all' 
-    ? skillsData 
-    : skillsData.filter(skill => skill.category === activeTab);
 
   return (
     <section id="skills" className="section" ref={revealRef}>
-      {/* Background decoration */}
-      <div className="glow-orb glow-orb-violet" style={{ right: 'unset', left: '-10%', bottom: '5%' }}></div>
-      
       <div className="container">
         <div className="section-title-wrapper">
           <h2 className="section-title">Technical Skills</h2>
-          <p className="section-subtitle">Proficiencies, tooling, and core competencies I specialize in</p>
+          <p className="section-subtitle">
+            Core MERN stack technologies, databases, cloud fundamentals, and development tooling
+          </p>
         </div>
 
-        {/* Tab Filters */}
-        <div className="skills-tabs-container">
-          {categories.map((category) => (
-            <button
-              key={category.id}
-              className={`skills-tab-btn ${activeTab === category.id ? 'active' : ''}`}
-              onClick={() => setActiveTab(category.id)}
-            >
-              {category.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Skills Grid */}
-        <div className="skills-grid">
-          {filteredSkills.map((skill, index) => (
-            <div 
-              key={skill.name} 
-              className="skill-card glass-card"
-              style={{ animationDelay: `${index * 100}ms` }}
-            >
-              <div className="skill-icon-wrapper">
-                <i className={skill.icon} style={{ color: skill.color }}></i>
+        {/* Prominent MERN Stack Core Strip */}
+        <div className="mern-banner surface-card" aria-label="Primary MERN stack">
+          <div className="mern-banner-header">
+            <span className="mern-badge">Core Stack</span>
+            <h3>MERN Stack Development</h3>
+          </div>
+          <div className="mern-grid">
+            {MERN_CORE.map((item) => (
+              <div key={item.name} className="mern-item">
+                <span className="mern-letter" aria-hidden="true">
+                  {item.name.charAt(0)}
+                </span>
+                <div>
+                  <div className="mern-name">{item.name}</div>
+                  <div className="mern-role">{item.role}</div>
+                </div>
               </div>
-              <h3>{skill.name}</h3>
+            ))}
+          </div>
+        </div>
+
+        {/* Categorized Skill Cards */}
+        <div className="skill-categories-grid">
+          {SKILL_GROUPS.map((group) => (
+            <div key={group.id} className="surface-card skill-category-card">
+              <div className="skill-category-header">
+                <span className="skill-category-icon" aria-hidden="true">
+                  <i className={group.icon}></i>
+                </span>
+                <h3>{group.title}</h3>
+              </div>
+
+              <ul className="skill-chips-list">
+                {group.skills.map((skill) => (
+                  <li
+                    key={skill.name}
+                    className={`skill-chip ${skill.isMern ? 'skill-chip-core' : ''}`}
+                  >
+                    <i className={skill.icon} aria-hidden="true"></i>
+                    <span>{skill.name}</span>
+                    {skill.note && <span className="skill-chip-note">{skill.note}</span>}
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>

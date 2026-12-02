@@ -1,0 +1,14 @@
+{
+  "name": "Daksh Patel | MERN Stack Developer",
+  "short_name": "Daksh Patel",
+  "icons": [
+    {
+      "src": "/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#F5F5F2",
+  "background_color": "#F5F5F2",
+  "display": "standalone"
+}
